@@ -108,8 +108,12 @@ export async function getCategories(): Promise<Category[]> {
     return loadDemoDb().categories;
   }
   const supabase = await createServerSupabase();
-  const { data } = await supabase.from("categories").select("*").order("nama");
-  return (data as Category[]) ?? [];
+  const { data, error } = await supabase.from("categories").select("*").order("nama");
+  if (error || !data || data.length === 0) {
+    if (error) console.warn("[Supabase getCategories fallback]", error.message);
+    return loadDemoDb().categories;
+  }
+  return data as Category[];
 }
 
 export async function getServiceAreas(includeInactive = false): Promise<ServiceArea[]> {
@@ -122,8 +126,13 @@ export async function getServiceAreas(includeInactive = false): Promise<ServiceA
   if (!includeInactive) {
     query = query.eq("aktif", true);
   }
-  const { data } = await query;
-  return (data as ServiceArea[]) ?? [];
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) {
+    if (error) console.warn("[Supabase getServiceAreas fallback]", error.message);
+    const areas = loadDemoDb().serviceAreas;
+    return includeInactive ? areas : areas.filter((a) => a.aktif);
+  }
+  return data as ServiceArea[];
 }
 
 export async function getProducts(options?: {
@@ -147,8 +156,16 @@ export async function getProducts(options?: {
   if (!options?.includeInactive) query = query.eq("aktif", true);
   if (options?.featuredOnly) query = query.eq("unggulan", true);
 
-  const { data } = await query;
-  return (data as Product[]) ?? [];
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) {
+    if (error) console.warn("[Supabase getProducts fallback]", error.message);
+    const db = loadDemoDb();
+    let list = attachCategories(db.products, db.categories);
+    if (!options?.includeInactive) list = list.filter((p) => p.aktif);
+    if (options?.featuredOnly) list = list.filter((p) => p.unggulan);
+    return list;
+  }
+  return data as Product[];
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
@@ -159,14 +176,21 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   }
 
   const supabase = await createServerSupabase();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("products")
     .select("*, category:categories(*)")
     .eq("slug", slug)
     .eq("aktif", true)
     .maybeSingle();
 
-  return (data as Product) ?? null;
+  if (error || !data) {
+    if (error) console.warn("[Supabase getProductBySlug fallback]", error.message);
+    const db = loadDemoDb();
+    const list = attachCategories(db.products, db.categories);
+    return list.find((p) => p.slug === slug && p.aktif) ?? null;
+  }
+
+  return data as Product;
 }
 
 export async function getAddons(options?: {
@@ -192,8 +216,21 @@ export async function getAddons(options?: {
   if (options?.kelasProduk) {
     query = query.contains("kelas_berlaku", [options.kelasProduk]);
   }
-  const { data } = await query;
-  return (data as Addon[]) ?? [];
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) {
+    if (error) console.warn("[Supabase getAddons fallback]", error.message);
+    let list = loadDemoDb().addons;
+    if (!options?.includeInactive) list = list.filter((a) => a.aktif);
+    if (options?.kelasProduk) {
+      list = list.filter(
+        (a) =>
+          a.kelas_berlaku.length === 0 ||
+          a.kelas_berlaku.includes(options.kelasProduk!)
+      );
+    }
+    return list;
+  }
+  return data as Addon[];
 }
 
 export async function createOrderAtomic(params: {

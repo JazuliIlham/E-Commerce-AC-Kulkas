@@ -1,6 +1,32 @@
+export function getSupabaseUrl(): string {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_STORAGE_SUPABASE_URL ||
+    process.env.STORAGE_SUPABASE_URL ||
+    ""
+  );
+}
+
+export function getSupabaseAnonKey(): string {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_STORAGE_SUPABASE_ANON_KEY ||
+    process.env.STORAGE_SUPABASE_ANON_KEY ||
+    ""
+  );
+}
+
+export function getSupabaseServiceRoleKey(): string {
+  return (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.STORAGE_SUPABASE_SERVICE_ROLE_KEY ||
+    ""
+  );
+}
+
 export function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+  const url = getSupabaseUrl();
+  const anon = getSupabaseAnonKey();
   return Boolean(
     url &&
       anon &&
@@ -11,7 +37,7 @@ export function isSupabaseConfigured(): boolean {
 }
 
 export function isSupabaseServiceRoleConfigured(): boolean {
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  const serviceKey = getSupabaseServiceRoleKey();
   return (
     isSupabaseConfigured() &&
     Boolean(serviceKey && !serviceKey.includes("placeholder"))

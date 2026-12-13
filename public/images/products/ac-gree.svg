@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#EFF4F9"/>
+  <rect x="72" y="96" width="496" height="148" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <path d="M96 206H544" stroke="#E2E8F0" stroke-width="3"/>
+  <rect x="96" y="214" width="448" height="18" rx="6" fill="#0066CC"/>
+  <rect x="448" y="132" width="84" height="28" rx="6" fill="#0F1E2E"/>
+  <text x="490" y="151" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#34D399">16°C</text>
+  <text x="114" y="152" font-family="sans-serif" font-size="18" font-weight="700" fill="#0F1E2E">GREE FROZEN</text>
+  <rect x="200" y="276" width="240" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <circle cx="272" cy="318" r="28" fill="#F1F5F9" stroke="#64748B" stroke-width="2.5"/>
+  <circle cx="272" cy="318" r="10" fill="#0E9F6E"/>
+  <text x="330" y="314" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F1E2E">1 PK STANDARD</text>
+  <text x="330" y="334" font-family="sans-serif" font-size="12" fill="#475569">755 Watt · R32</text>
+</svg>

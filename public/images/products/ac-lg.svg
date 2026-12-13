@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#EEF2F7"/>
+  <rect x="72" y="96" width="496" height="148" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="96" y="214" width="448" height="18" rx="6" fill="#0F1E2E"/>
+  <rect x="438" y="128" width="94" height="32" rx="8" fill="#0066CC"/>
+  <text x="485" y="149" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#FFFFFF">INVERTER</text>
+  <text x="114" y="152" font-family="sans-serif" font-size="18" font-weight="700" fill="#0F1E2E">LG DUALCOOL</text>
+  <rect x="190" y="276" width="260" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <circle cx="262" cy="318" r="28" fill="#E0F2FE" stroke="#0066CC" stroke-width="2.5"/>
+  <circle cx="262" cy="318" r="10" fill="#0F1E2E"/>
+  <text x="315" y="314" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F1E2E">1 PK INVERTER</text>
+  <text x="315" y="334" font-family="sans-serif" font-size="12" fill="#475569">Watt Control 4 Level</text>
+</svg>

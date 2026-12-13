@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="20" fill="#EFF4F9"/>
+  <rect x="72" y="96" width="496" height="148" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="96" y="214" width="448" height="18" rx="6" fill="#0066CC"/>
+  <text x="114" y="152" font-family="sans-serif" font-size="18" font-weight="700" fill="#0F1E2E">PANASONIC NANOE</text>
+  <rect x="444" y="130" width="88" height="28" rx="6" fill="#0F1E2E"/>
+  <text x="488" y="149" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#38BDF8">2.0 PK</text>
+  <rect x="190" y="276" width="260" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <circle cx="262" cy="318" r="28" fill="#F1F5F9" stroke="#475569" stroke-width="2.5"/>
+  <text x="315" y="314" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F1E2E">2 PK INVERTER</text>
+  <text x="315" y="334" font-family="sans-serif" font-size="12" fill="#475569">Ruang 25 - 35 m2</text>
+</svg>
